@@ -1,0 +1,32 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xpay.app">
+
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:label="Xpay"
+        android:icon="@mipmap/ic_launcher">
+        <activity android:name=".ui.LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.WalletActivity" android:exported="false" />
+        <activity android:name=".ui.SendActivity" android:exported="false" />
+        <activity android:name=".ui.ReceiveActivity" android:exported="false" />
+        <activity android:name=".ui.MerchantDashboardActivity" android:exported="false" />
+
+        <!-- NFC intent filter for NDEF tokens -->
+        <activity android:name=".ui.ReceiveActivity">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/x-xpay-token"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

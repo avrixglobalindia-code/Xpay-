@@ -1,0 +1,2 @@
+rootProject.name='xpay_full'
+include ':app'
